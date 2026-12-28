@@ -36,6 +36,9 @@ export const STATS = [
 export const FEATURES = [
   {
     id: "certified",
+    code: "01",
+    badge: "V-Twin & M8",
+    spec: "Sertifikasi Resmi",
     title: "Mekanik Bersertifikat",
     description:
       "Teknisi berpengalaman khusus mesin V-Twin & Milwaukee-Eight dengan sertifikasi resmi.",
@@ -43,6 +46,9 @@ export const FEATURES = [
   },
   {
     id: "parts",
+    code: "02",
+    badge: "OEM & Tier-1",
+    spec: "S&S • Vance & Hines",
     title: "Sparepart Original & Premium",
     description:
       "Komponen genuine Harley-Davidson serta part aftermarket kelas dunia (S&S, Vance & Hines).",
@@ -50,6 +56,9 @@ export const FEATURES = [
   },
   {
     id: "warranty",
+    code: "03",
+    badge: "Hingga 6 Bulan",
+    spec: "Jaminan Presisi",
     title: "Garansi Servis & Pekerjaan",
     description:
       "Setiap pengerjaan dijamin presisi dengan garansi kepuasan pasca-servis hingga 6 bulan.",

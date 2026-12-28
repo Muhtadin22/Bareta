@@ -163,30 +163,96 @@ export default function HomePage() {
       </section>
 
       {/* 3. Keunggulan Utama */}
-      <section className="bg-[var(--color-bg)] py-14 md:py-20">
-        <div className="mx-auto max-w-[1200px] px-4 md:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[var(--color-bg)] py-16 md:py-24">
+        {/* Latar tekstur industrial & ambient glow halus */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 garage-grid-pattern opacity-60"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 50% at 50% 0%, rgb(244 102 14 / 0.11), transparent 70%)",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 md:px-6 lg:px-8">
           <SectionHeading
             pill="Keunggulan Utama"
             title="Mengapa Memilih Baretta Motoart?"
             subtitle="Dedikasi tinggi dan standar teknis khusus untuk motor besar Anda"
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {FEATURES.map((feat, idx) => {
               const Icon = featureIcons[feat.icon];
               return (
-                <Reveal key={feat.id} delay={idx * 0.05}>
-                  <div className="flex h-full flex-col items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-6 text-center shadow-[var(--shadow-sm)] transition-colors hover:border-[var(--color-primary)]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-primary)]/50 bg-[var(--color-bg-deep)] text-[var(--color-primary)]">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                <Reveal key={feat.id} delay={idx * 0.07}>
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-gradient-to-b from-[var(--color-surface-elevated)]/90 to-[var(--color-surface)] p-6 shadow-[var(--shadow-sm)] transition-all duration-[var(--dur-base)] ease-[var(--ease-out)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--color-primary)]/80 [@media(hover:hover)]:hover:shadow-[0_14px_32px_rgb(0_0_0/0.45)] md:p-7">
+                    {/* Top accent bar */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 right-0 left-0 h-[2px] origin-left scale-x-[0.28] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-hover)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:scale-x-100"
+                    />
+                    {/* Subtle hover corner glow */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full opacity-0 transition-opacity duration-[var(--dur-base)] group-hover:opacity-100"
+                      style={{
+                        background:
+                          "radial-gradient(circle, rgb(244 102 14 / 0.16) 0%, transparent 70%)",
+                      }}
+                    />
+
+                    {/* Corner industrial brackets */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-3 left-3 h-2.5 w-2.5 border-t border-l border-[var(--color-border-strong)]/60 transition-colors group-hover:border-[var(--color-primary)]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 bottom-3 h-2.5 w-2.5 border-r border-b border-[var(--color-border-strong)]/60 transition-colors group-hover:border-[var(--color-primary)]"
+                    />
+
+                    {/* Header row: ikon + nomor watermark */}
+                    <div className="relative z-10 flex items-start justify-between gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-primary)]/45 bg-[var(--color-bg-deep)] text-[var(--color-primary)] shadow-[inset_0_0_16px_rgb(244_102_14/0.12)] transition-all duration-[var(--dur-base)] group-hover:border-[var(--color-primary)] group-hover:bg-[var(--color-primary)] group-hover:text-[var(--color-on-primary)]">
+                        <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="font-display-heading select-none text-[42px] leading-none font-extrabold tabular-nums text-[var(--color-border-strong)]/40 transition-colors duration-[var(--dur-base)] group-hover:text-[var(--color-primary)]/55"
+                      >
+                        {feat.code}
+                      </span>
                     </div>
-                    <h3 className="mt-4 text-[var(--text-md)] font-semibold text-[var(--color-text)]">
-                      {feat.title}
-                    </h3>
-                    <p className="mt-2 text-[var(--text-xs)] leading-relaxed text-[var(--color-text-muted)]">
-                      {feat.description}
-                    </p>
-                  </div>
+
+                    {/* Konten utama */}
+                    <div className="relative z-10 mt-6 flex-1">
+                      <h3 className="font-display-heading text-[24px] font-bold tracking-[0.03em] text-[var(--color-text)] transition-colors group-hover:text-[var(--color-primary-hover)]">
+                        {feat.title}
+                      </h3>
+                      <p className="mt-2.5 text-[var(--text-sm)] leading-relaxed text-[var(--color-text-muted)]">
+                        {feat.description}
+                      </p>
+                    </div>
+
+                    {/* Footer spec bar */}
+                    <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-[var(--color-border)]/75 pt-4">
+                      <span className="inline-flex items-center gap-2 text-[var(--text-xs)] font-semibold tracking-[0.06em] text-[var(--color-text)] uppercase">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]"
+                        />
+                        {feat.spec}
+                      </span>
+                      <span className="rounded-[var(--radius-pill)] border border-[var(--color-primary)]/35 bg-[var(--color-bg-deep)] px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-[var(--color-primary)]">
+                        {feat.badge}
+                      </span>
+                    </div>
+                  </article>
                 </Reveal>
               );
             })}
