@@ -176,7 +176,7 @@ export default function KontakPage() {
             <div className="relative z-10 mt-6 flex items-center justify-center md:absolute md:top-1/2 md:left-[56%] md:mt-0 md:-translate-x-1/2 md:-translate-y-1/2">
               <span className="flex items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--color-primary)] bg-[var(--color-bg-deep)] px-3.5 py-2 text-[var(--text-xs)] font-semibold text-[var(--color-text)]">
                 <MapPin className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
-                BARETTA MOTOART • Bintaro
+                BARETTA MOTOART • Kemang
               </span>
             </div>
           </div>

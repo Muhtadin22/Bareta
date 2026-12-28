@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "Baretta Motor Art",
     "Bareta Motoart",
     "bengkel Harley-Davidson Jakarta",
-    "bengkel moge Bintaro",
+    "bengkel moge Kemang",
     "custom Harley-Davidson Indonesia",
     "dyno tuning Harley-Davidson",
     "sparepart Harley-Davidson original",
@@ -93,10 +93,10 @@ const jsonLd = {
   email: SITE_INFO.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Jl. RC. Veteran No. 42, Bintaro, Pesanggrahan",
+    streetAddress: "Jl. Kemang Selatan VIII No. 66b, RT.7/RW.2, Bangka, Kec. Mampang Prapatan",
     addressLocality: "Jakarta Selatan",
     addressRegion: "DKI Jakarta",
-    postalCode: "12330",
+    postalCode: "12730",
     addressCountry: "ID",
   },
   openingHoursSpecification: [
