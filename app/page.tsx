@@ -54,7 +54,7 @@ export default function HomePage() {
             aria-hidden="true"
             className="h-full w-full object-cover object-center"
           >
-            <source src="/images/videobg.mp4" type="video/mp4" />
+            <source src="/images/videobgfix.mp4" type="video/mp4" />
           </video>
           {/* Gradient overlay agar teks kiri kontras tinggi & video motor tetap jelas */}
           <div
