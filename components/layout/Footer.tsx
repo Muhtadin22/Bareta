@@ -88,8 +88,14 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[var(--color-border)] bg-[var(--color-bg)]">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-center px-4 py-4 text-center text-[var(--text-xs)] text-[var(--color-text-muted)]">
-          © 2026 {SITE_INFO.name}. All Rights Reserved.
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-4 text-center text-[var(--text-xs)] text-[var(--color-text-muted)]">
+          <span>© 2026 {SITE_INFO.name}. All Rights Reserved.</span>
+          <Link
+            href="/admin"
+            className="text-[var(--color-text-muted)]/75 transition-colors hover:text-[var(--color-primary)]"
+          >
+            Admin
+          </Link>
         </div>
       </div>
     </footer>

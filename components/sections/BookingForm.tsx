@@ -3,6 +3,7 @@
 import { Check, CheckCircle2, Copy, MessageCircle, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { addBooking } from "@/lib/adminStore";
 import { SITE_INFO } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -60,14 +61,28 @@ export function BookingForm() {
     setErrors(validation);
     if (Object.keys(validation).length > 0) return;
 
+    const cleanName = sanitizeText(name);
+    const cleanPhone = phone.trim();
+    const cleanBike = sanitizeText(bike);
+    const cleanNotes = sanitizeText(notes);
+
+    addBooking({
+      name: cleanName,
+      phone: cleanPhone,
+      bike: cleanBike,
+      service,
+      dateTime,
+      notes: cleanNotes,
+    });
+
     const message = [
       "Halo Baretta Motoart, saya ingin *booking servis via WhatsApp*:",
-      `• Nama: ${sanitizeText(name)}`,
-      `• WhatsApp: ${phone.trim()}`,
-      `• Motor: ${sanitizeText(bike)}`,
+      `• Nama: ${cleanName}`,
+      `• WhatsApp: ${cleanPhone}`,
+      `• Motor: ${cleanBike}`,
       `• Layanan: ${service}`,
       `• Jadwal: ${dateTime}`,
-      notes.trim() ? `• Catatan: ${sanitizeText(notes)}` : null,
+      cleanNotes ? `• Catatan: ${cleanNotes}` : null,
     ]
       .filter(Boolean)
       .join("\n");
@@ -244,7 +259,7 @@ export function BookingForm() {
         </Button>
         <p className="mt-2.5 flex items-center gap-1.5 text-[var(--text-xs)] text-[var(--color-text-muted)]">
           <CheckCircle2 className="h-3.5 w-3.5 text-[var(--color-accent-wa)]" aria-hidden="true" />
-          Data tidak disimpan di server. Pesan langsung dikirim ke WhatsApp admin kami (&lt; 15 menit).
+          Tanpa database: data tersimpan di panel admin lokal &amp; langsung dikirim ke WhatsApp admin (&lt; 15 menit).
         </p>
       </div>
 
