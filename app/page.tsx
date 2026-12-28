@@ -3,7 +3,6 @@ import {
   Settings,
   ShieldCheck,
   Star,
-  Truck,
   User,
   Wrench,
 } from "lucide-react";
@@ -30,7 +29,6 @@ const featureIcons = {
   Wrench,
   Settings,
   ShieldCheck,
-  Truck,
 } as const;
 
 export default function HomePage() {
@@ -136,7 +134,7 @@ export default function HomePage() {
 
       {/* 2. Stats Trust Bar (Odometer Metrics) */}
       <section className="border-y border-[var(--color-border)] bg-[var(--color-surface)]">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-2 divide-y divide-[var(--color-border)] px-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0 md:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[var(--color-border)] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-6 lg:px-8">
           <div className="px-4 py-6 text-center md:py-7">
             <p className="font-display-heading text-[26px] font-extrabold tabular-nums text-[var(--color-primary)] md:text-[32px]">
               <MechanicalCounter to={15} suffix="+ TAHUN" />
@@ -161,18 +159,6 @@ export default function HomePage() {
               {STATS[2].label}
             </p>
           </div>
-          <div className="px-4 py-6 text-center md:py-7">
-            <p className="font-display-heading inline-flex items-center justify-center gap-2 text-[26px] font-extrabold tabular-nums text-[var(--color-primary)] md:text-[32px]">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[var(--color-accent-wa)] animate-pulse"
-              />
-              {STATS[3].value}
-            </p>
-            <p className="mt-1 text-[var(--text-xs)] text-[var(--color-text-muted)]">
-              {STATS[3].label}
-            </p>
-          </div>
         </div>
       </section>
 
@@ -185,7 +171,7 @@ export default function HomePage() {
             subtitle="Dedikasi tinggi dan standar teknis khusus untuk motor besar Anda"
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feat, idx) => {
               const Icon = featureIcons[feat.icon];
               return (
@@ -214,10 +200,10 @@ export default function HomePage() {
           <SectionHeading
             pill="Layanan Kami"
             title="Perawatan & Modifikasi Lengkap"
-            subtitle="Solusi menyeluruh untuk kebutuhan servis rutin, performa, kustomisasi, hingga evakuasi darurat."
+            subtitle="Solusi menyeluruh untuk kebutuhan servis rutin, performa, hingga kustomisasi."
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((svc, idx) => (
               <Reveal key={svc.id} delay={idx * 0.05}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-primary)]/45 bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)]">
@@ -265,7 +251,7 @@ export default function HomePage() {
             subtitle="Kepercayaan dari para pemilik dan komunitas motor besar Indonesia"
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {TESTIMONIALS.map((t, idx) => (
               <Reveal key={t.id} delay={idx * 0.05}>
                 <figure className="flex h-full flex-col justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-sm)]">

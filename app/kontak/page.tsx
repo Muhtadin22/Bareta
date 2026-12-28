@@ -7,7 +7,6 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
-  Truck,
 } from "lucide-react";
 import { BookingForm } from "@/components/sections/BookingForm";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -18,7 +17,7 @@ import { BOOKING_FAQS, SITE_INFO } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Kontak & Booking Servis",
   description:
-    "Jadwalkan perawatan Harley-Davidson Anda, konsultasikan modifikasi custom, atau hubungi layanan towing darurat 24 jam Baretta Motoart.",
+    "Jadwalkan perawatan Harley-Davidson Anda atau konsultasikan modifikasi custom di Baretta Motoart.",
 };
 
 export default function KontakPage() {
@@ -50,7 +49,7 @@ export default function KontakPage() {
             Kontak &amp; Booking Servis
           </h1>
           <p className="mt-3 max-w-2xl text-[var(--text-sm)] text-[var(--color-text-muted)] md:text-[var(--text-md)]">
-            Jadwalkan perawatan Harley-Davidson Anda, konsultasikan modifikasi custom, atau hubungi layanan towing darurat 24 jam.
+            Jadwalkan perawatan Harley-Davidson Anda atau konsultasikan modifikasi custom bersama tim mekanik spesialis kami.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3 text-[var(--text-xs)] text-[var(--color-text)]">
@@ -61,10 +60,6 @@ export default function KontakPage() {
             <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-primary)]" aria-hidden="true" />
               Bebas Antre Dengan Booking
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-1.5">
-              <Truck className="h-3.5 w-3.5 text-[var(--color-primary)]" aria-hidden="true" />
-              Hotline Towing Darurat 24 Jam
             </span>
           </div>
         </div>
@@ -87,11 +82,11 @@ export default function KontakPage() {
 
             <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
               <h3 className="font-display-heading text-[20px] font-bold text-[var(--color-text)]">
-                Layanan Darurat &amp; Hotline
+                Hotline &amp; Kontak
               </h3>
               <dl className="mt-3 space-y-3 text-[var(--text-xs)]">
                 <div>
-                  <dt className="font-semibold text-[var(--color-text)]">Towing Darurat 24 Jam:</dt>
+                  <dt className="font-semibold text-[var(--color-text)]">WhatsApp / Telepon:</dt>
                   <dd className="mt-0.5 tabular-nums text-[var(--color-primary)]">
                     <a href={`tel:${SITE_INFO.phoneDigits}`} className="inline-flex items-center gap-1.5 hover:underline">
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -126,9 +121,6 @@ export default function KontakPage() {
               </p>
               <p className="mt-1 text-[var(--text-xs)] text-[var(--color-text-muted)]">
                 {SITE_INFO.hoursSunday}
-              </p>
-              <p className="mt-3 border-t border-[var(--color-border)] pt-3 text-[var(--text-xs)] text-[var(--color-text-muted)]">
-                Catatan: {SITE_INFO.towingNote}
               </p>
             </div>
 
@@ -196,7 +188,7 @@ export default function KontakPage() {
         <div className="mx-auto max-w-[1200px] px-4 md:px-6 lg:px-8">
           <SectionHeading align="left" title="Pertanyaan Seputar Booking" />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {BOOKING_FAQS.map((item) => (
               <article
                 key={item.question}
@@ -220,7 +212,7 @@ export default function KontakPage() {
       <CtaBanner
         whatsappMode
         title="Butuh Respons Instan Sekarang?"
-        subtitle="Hubungi tim admin workshop kami langsung melalui WhatsApp untuk konsultasi cepat atau towing darurat."
+        subtitle="Hubungi tim admin workshop kami langsung melalui WhatsApp untuk konsultasi cepat dan reservasi jadwal."
         primaryLabel={`Hubungi via WhatsApp (${SITE_INFO.phoneDisplay})`}
         secondaryLabel={`Call Hotline ${SITE_INFO.hotlineDisplay}`}
       />

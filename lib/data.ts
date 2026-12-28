@@ -11,7 +11,6 @@ export const SITE_INFO = {
   addressShort: "Jl. RC. Veteran No. 42, Bintaro, Jakarta Selatan",
   hoursWeekday: "Senin - Sabtu: 08.00 - 18.00 WIB",
   hoursSunday: "Minggu: Tutup",
-  towingNote: "Khusus layanan towing derek tetap siaga 24 jam setiap hari.",
   mapsUrl: "https://maps.google.com/?q=Jl.+RC.+Veteran+No.+42,+Bintaro,+Jakarta+Selatan",
   socials: {
     instagram: "@barettamotoart",
@@ -32,7 +31,6 @@ export const STATS = [
   { value: "15+ TAHUN", label: "Pengalaman Spesialis V-Twin" },
   { value: "1.200+ MOTOR", label: "Harley Telah Dirawat" },
   { value: "100% GARANSI", label: "Servis & Suku Cadang Original" },
-  { value: "24/7 TOWING", label: "Layanan Derek Khusus Moge" },
 ] as const;
 
 export const FEATURES = [
@@ -57,13 +55,6 @@ export const FEATURES = [
       "Setiap pengerjaan dijamin presisi dengan garansi kepuasan pasca-servis hingga 6 bulan.",
     icon: "ShieldCheck",
   },
-  {
-    id: "towing",
-    title: "Layanan Towing 24/7",
-    description:
-      "Armada penjemputan khusus motor besar dengan sistem flatbed hidrolik & pengamanan tinggi.",
-    icon: "Truck",
-  },
 ] as const;
 
 export interface ServiceItem {
@@ -74,7 +65,7 @@ export interface ServiceItem {
   fullDescription: string;
   ctaLabel: string;
   bullets: string[];
-  icon: "Wrench" | "Gauge" | "Flame" | "Truck" | "RefreshCw";
+  icon: "Wrench" | "Gauge" | "Flame" | "RefreshCw";
   image: string;
 }
 
@@ -135,25 +126,6 @@ export const SERVICES: ServiceItem[] = [
     ],
     icon: "Flame",
     image: "/images/service-custom.jpg",
-  },
-  {
-    id: "emergency-towing",
-    title: "Emergency & Towing Service",
-    subtitleBadge: "Layanan Darurat 24 Jam",
-    shortDescription:
-      "Layanan jemput dan derek khusus motor besar tanpa risiko kerusakan bodi atau sasis.",
-    fullDescription:
-      "Armada flatbed hidrolik siaga 24 jam khusus motor besar untuk evakuasi darurat di jalan maupun pengiriman antar kota.",
-    ctaLabel: "Hubungi Towing Darurat",
-    bullets: [
-      "Armada Flatbed Hidrolik Khusus Moge",
-      "Pengikat Standar Keamanan Tinggi (Soft Strap)",
-      "Penjemputan Darurat Jalanan 24 Jam",
-      "Pengiriman ke Bengkel / Antar Kota",
-      "Penanganan Aman oleh Tim Profesional",
-    ],
-    icon: "Truck",
-    image: "/images/service-towing.jpg",
   },
 ];
 
@@ -349,13 +321,6 @@ export const TESTIMONIALS = [
     author: "Capt. Surya",
     role: "Big Bike Enthusiast",
   },
-  {
-    id: "t-3",
-    quote:
-      "Layanan towing daruratnya sangat cepat saat motor mogok di jalan. Penanganan flatbed aman dan sangat memuaskan!",
-    author: "Bambang R.",
-    role: "Rider Bandung",
-  },
 ] as const;
 
 export const TEAM_FEATURED = {
@@ -428,12 +393,6 @@ export const SERVICE_FAQS = [
     answer:
       "Sangat bisa. Setiap upgrade performa dan dyno tuning di Baretta Motoart selalu mengutamakan safety margin mesin serta suhu kerja ideal untuk touring jauh.",
   },
-  {
-    id: "faq-4",
-    question: "Bagaimana cara memanggil towing darurat jika motor mogok?",
-    answer:
-      "Hubungi Hotline Towing 24 Jam kami di +62 811-2345-6789. Tim kami akan langsung bergerak dengan armada flatbed hidrolik khusus motor besar.",
-  },
 ] as const;
 
 export const BOOKING_FAQS = [
@@ -446,10 +405,5 @@ export const BOOKING_FAQS = [
     question: "Bagaimana jika saya terlambat dari jam booking?",
     answer:
       "Kami memberikan toleransi keterlambatan 30 menit. Hubungi kami via WA jika ada kendala di jalan.",
-  },
-  {
-    question: "Bisakah motor dijemput jika tidak sempat datang?",
-    answer:
-      "Bisa. Kami menyediakan layanan towing pickup khusus motor besar untuk area Jabodetabek.",
   },
 ] as const;

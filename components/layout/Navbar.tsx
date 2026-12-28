@@ -141,8 +141,8 @@ export function Navbar() {
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <a
               href={`tel:${SITE_INFO.phoneDigits}`}
-              title={`Hotline Towing 24/7: ${SITE_INFO.phoneDisplay}`}
-              aria-label={`Telepon Towing 24 Jam ${SITE_INFO.phoneDisplay}`}
+              title={`Hotline: ${SITE_INFO.phoneDisplay}`}
+              aria-label={`Telepon Baretta Motoart ${SITE_INFO.phoneDisplay}`}
               className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
@@ -275,14 +275,6 @@ export function Navbar() {
                 aria-label="Navigasi mobile"
                 className="flex-1 overflow-y-auto overscroll-contain px-4 py-4"
               >
-                <div className="mb-3 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-accent-wa)]/25 bg-[var(--color-accent-wa)]/10 px-3 py-2 text-[var(--text-xs)] text-[var(--color-text)]">
-                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-accent-wa)] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent-wa)]" />
-                  </span>
-                  <span className="font-medium">Towing &amp; Darurat Siaga 24 Jam</span>
-                </div>
-
                 <motion.div
                   variants={staggerContainerVariants}
                   initial="hidden"

@@ -12,7 +12,6 @@ const SERVICE_OPTIONS = [
   "Custom & Fabrikasi",
   "Restorasi & Rebuild",
   "Kelistrikan / Lainnya",
-  "Emergency Towing 24 Jam",
 ] as const;
 
 const PHONE_REGEX = /^[0-9+\-\s()]{8,20}$/;

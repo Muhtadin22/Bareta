@@ -19,7 +19,6 @@ const ANCHOR_PILLS = [
   { href: "#maintenance", label: "Maintenance" },
   { href: "#engine-performance", label: "Engine & Performance" },
   { href: "#custom-fabrication", label: "Custom & Fabrication" },
-  { href: "#emergency-towing", label: "Emergency Towing" },
   { href: "#alur-kerja", label: "Alur Kerja" },
   { href: "#faq", label: "FAQ" },
 ] as const;
@@ -71,7 +70,7 @@ export default function LayananPage() {
         </div>
       </section>
 
-      {/* Grid 2x2 Layanan Spesialis */}
+      {/* Daftar Layanan Spesialis */}
       <section className="bg-[var(--color-bg)] py-14 md:py-20">
         <div className="mx-auto max-w-[1200px] px-4 md:px-6 lg:px-8">
           <SectionHeading
@@ -79,7 +78,7 @@ export default function LayananPage() {
             title="Layanan Spesialis Harley-Davidson"
           />
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6">
             {SERVICES.map((svc) => (
               <article
                 key={svc.id}

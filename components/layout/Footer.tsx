@@ -34,7 +34,7 @@ export function Footer() {
           </p>
           <div className="mt-4">
             <p className="text-[var(--text-xs)] font-semibold text-[var(--color-text)]">
-              Emergency Towing 24 Jam:
+              Hotline WhatsApp / Telepon:
             </p>
             <a
               href={`tel:${SITE_INFO.phoneDigits}`}

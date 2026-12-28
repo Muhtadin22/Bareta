@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     "bengkel moge Bintaro",
     "custom Harley-Davidson Indonesia",
     "dyno tuning Harley-Davidson",
-    "towing moge 24 jam Jakarta",
     "sparepart Harley-Davidson original",
   ],
   alternates: {
