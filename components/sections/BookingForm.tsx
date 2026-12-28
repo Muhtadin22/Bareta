@@ -66,13 +66,23 @@ export function BookingForm() {
     const cleanBike = sanitizeText(bike);
     const cleanNotes = sanitizeText(notes);
 
-    addBooking({
+    const record = addBooking({
       name: cleanName,
       phone: cleanPhone,
       bike: cleanBike,
       service,
       dateTime,
       notes: cleanNotes,
+    });
+
+    // Kirim ke Google Sheets melalui API route (non-blocking agar WA tetap langsung terbuka)
+    void fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record),
+      keepalive: true,
+    }).catch(() => {
+      // Tetap tersimpan di localStorage jika jaringan bermasalah
     });
 
     const message = [
@@ -259,7 +269,7 @@ export function BookingForm() {
         </Button>
         <p className="mt-2.5 flex items-center gap-1.5 text-[var(--text-xs)] text-[var(--color-text-muted)]">
           <CheckCircle2 className="h-3.5 w-3.5 text-[var(--color-accent-wa)]" aria-hidden="true" />
-          Tanpa database: data tersimpan di panel admin lokal &amp; langsung dikirim ke WhatsApp admin (&lt; 15 menit).
+          Data booking otomatis dikirim ke Google Sheets admin &amp; membuka WhatsApp admin (&lt; 15 menit).
         </p>
       </div>
 

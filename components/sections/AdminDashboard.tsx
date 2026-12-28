@@ -17,6 +17,7 @@ import {
   LogOut,
   MessageCircle,
   Plus,
+  RefreshCw,
   RotateCcw,
   Save,
   Search,
@@ -114,6 +115,8 @@ export function AdminDashboard() {
 
   const [tab, setTab] = useState<AdminTab>("bookings");
   const [bookings, setBookings] = useState<BookingRecord[]>([]);
+  const [sheetConnected, setSheetConnected] = useState<boolean | null>(null);
+  const [loadingBookings, setLoadingBookings] = useState(false);
   const [site, setSite] = useState<SiteSettings>(() => getSiteSettings());
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [toast, setToast] = useState<string | null>(null);
@@ -133,12 +136,46 @@ export function AdminDashboard() {
   const [newPin, setNewPin] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const fetchFromSheet = async (showNotice = false) => {
+    setLoadingBookings(true);
+    try {
+      const res = await fetch("/api/bookings", { cache: "no-store" });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        configured?: boolean;
+        bookings?: BookingRecord[];
+        error?: string;
+      };
+      if (data.configured && data.ok && Array.isArray(data.bookings)) {
+        setSheetConnected(true);
+        setBookings(data.bookings);
+        if (showNotice) notify("Data booking berhasil disinkronkan dari Google Sheets.");
+      } else if (data.configured === false) {
+        setSheetConnected(false);
+        setBookings(getBookings());
+        if (showNotice) notify("Google Sheets belum terhubung (env GOOGLE_SHEET_WEBHOOK_URL).");
+      } else {
+        setSheetConnected(false);
+        if (showNotice) notify(`Gagal sinkron Google Sheets: ${data.error || "error"}`);
+      }
+    } catch {
+      setSheetConnected(false);
+      if (showNotice) notify("Gagal menghubungi server Google Sheets.");
+    } finally {
+      setLoadingBookings(false);
+    }
+  };
+
   useEffect(() => {
     setHydrated(true);
-    setAuthed(isAdminAuthenticated());
+    const isAuth = isAdminAuthenticated();
+    setAuthed(isAuth);
     setBookings(getBookings());
     setSite(getSiteSettings());
     setServices(getAdminServices());
+    if (isAuth) {
+      void fetchFromSheet(false);
+    }
   }, []);
 
   // Sinkronisasi otomatis antar tab browser yang sama
@@ -164,6 +201,7 @@ export function AdminDashboard() {
       setPinInput("");
       setLoginError("");
       setBookings(getBookings());
+      void fetchFromSheet(false);
     } else {
       setLoginError("Kode akses salah. Silakan coba lagi.");
     }
@@ -174,13 +212,13 @@ export function AdminDashboard() {
     setAuthed(false);
   };
 
-  const handleAddManual = (e: FormEvent) => {
+  const handleAddManual = async (e: FormEvent) => {
     e.preventDefault();
     if (manualName.trim().length < 2 || manualPhone.trim().length < 6) {
       notify("Nama dan nomor WA wajib diisi.");
       return;
     }
-    addBooking({
+    const record = addBooking({
       name: manualName.trim(),
       phone: manualPhone.trim(),
       bike: manualBike.trim() || "-",
@@ -188,23 +226,62 @@ export function AdminDashboard() {
       dateTime: manualDate || new Date().toISOString().slice(0, 16),
       notes: manualNotes.trim(),
     });
-    setBookings(getBookings());
+    setBookings((prev) => [record, ...prev]);
     setManualName("");
     setManualPhone("");
     setManualBike("");
     setManualDate("");
     setManualNotes("");
     setShowAddForm(false);
-    notify("Data booking berhasil ditambahkan.");
+
+    if (sheetConnected) {
+      try {
+        await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record),
+        });
+        notify("Booking disimpan ke Google Sheets.");
+        return;
+      } catch {
+        notify("Tersimpan lokal, gagal kirim ke Google Sheets.");
+        return;
+      }
+    }
+    notify("Data booking berhasil ditambahkan (lokal).");
   };
 
-  const handleStatusChange = (id: string, status: BookingStatus) => {
-    setBookings(updateBookingStatus(id, status));
+  const handleStatusChange = async (id: string, status: BookingStatus) => {
+    setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
+    updateBookingStatus(id, status);
+    if (sheetConnected) {
+      try {
+        await fetch("/api/bookings", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, status }),
+        });
+      } catch {
+        notify("Status gagal disinkron ke Google Sheets.");
+        return;
+      }
+    }
     notify(`Status diperbarui ke "${status}".`);
   };
 
-  const handleDeleteBooking = (id: string) => {
-    setBookings(deleteBooking(id));
+  const handleDeleteBooking = async (id: string) => {
+    setBookings((prev) => prev.filter((b) => b.id !== id));
+    deleteBooking(id);
+    if (sheetConnected) {
+      try {
+        await fetch(`/api/bookings?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+      } catch {
+        notify("Gagal menghapus dari Google Sheets.");
+        return;
+      }
+    }
     notify("Data booking dihapus.");
   };
 
@@ -466,15 +543,52 @@ export function AdminDashboard() {
           </div>
         </div>
 
-        {/* Info Mode Tanpa Database */}
-        <div className="mt-5 flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-primary)]/35 bg-[var(--color-surface)] p-4 text-[var(--text-xs)] text-[var(--color-text-muted)]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
-          <p className="leading-relaxed">
-            <strong className="text-[var(--color-text)]">Mode Tanpa Database (LocalStorage):</strong>{" "}
-            Booking dari form <Link href="/kontak" className="text-[var(--color-primary)] underline">/kontak</Link>{" "}
-            otomatis masuk ke daftar ini pada browser/perangkat yang sama. Karena tidak memakai database server, data dari HP customer lain tidak tersinkron otomatis ke perangkat admin — gunakan tombol <strong className="text-[var(--color-text)]">Backup/Import JSON</strong> atau <strong className="text-[var(--color-text)]">Export CSV</strong> untuk mencadangkan data.
-          </p>
-        </div>
+        {/* Status Koneksi Google Sheets */}
+        {sheetConnected ? (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-accent-wa)]/45 bg-[var(--color-accent-wa)]/10 p-4 text-[var(--text-xs)] text-[var(--color-text)]">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-accent-wa)]" aria-hidden="true" />
+              <p>
+                <strong>Google Sheets Terhubung:</strong> Semua booking dari HP/laptop customer otomatis masuk ke spreadsheet dan tampil di sini.
+              </p>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => void fetchFromSheet(true)}
+              disabled={loadingBookings}
+            >
+              <RefreshCw
+                className={cn("h-3.5 w-3.5", loadingBookings && "animate-spin")}
+                aria-hidden="true"
+              />
+              Refresh
+            </Button>
+          </div>
+        ) : (
+          <div className="mt-5 flex flex-wrap items-start justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-primary)]/40 bg-[var(--color-surface)] p-4 text-[var(--text-xs)] text-[var(--color-text-muted)]">
+            <div className="flex items-start gap-2.5">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
+              <p className="leading-relaxed">
+                <strong className="text-[var(--color-text)]">Google Sheets Belum Terhubung:</strong>{" "}
+                Pasang script dari <code className="text-[var(--color-text)]">docs/google-apps-script.gs</code> di Google Sheet Anda, lalu isi env var{" "}
+                <code className="font-semibold text-[var(--color-primary)]">GOOGLE_SHEET_WEBHOOK_URL</code> di Vercel &amp; redeploy. Saat ini masih memakai fallback lokal browser.
+              </p>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => void fetchFromSheet(true)}
+              disabled={loadingBookings}
+            >
+              <RefreshCw
+                className={cn("h-3.5 w-3.5", loadingBookings && "animate-spin")}
+                aria-hidden="true"
+              />
+              Cek Koneksi
+            </Button>
+          </div>
+        )}
 
         {/* KPI Cards */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
