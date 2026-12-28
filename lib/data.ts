@@ -3,8 +3,8 @@ export const SITE_INFO = {
   tagline: "Custom Build • Parts • Service",
   description:
     "Workshop spesialis & custom Harley-Davidson dengan mekanik bersertifikat, suku cadang original & premium, serta presisi pengerjaan kelas dunia.",
-  phoneDisplay: "+62 811-2345-6789",
-  phoneDigits: "6281123456789",
+  phoneDisplay: "+62 877-8821-6357",
+  phoneDigits: "6287788216357",
   hotlineDisplay: "(021) 7354-2800",
   email: "info@barettamotoart.com",
   address: "Jl. Kemang Selatan VIII No. 66b, RT.7/RW.2, Bangka, Kec. Mampang Prapatan, Jakarta Selatan 12730",
