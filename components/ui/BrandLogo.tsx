@@ -24,20 +24,20 @@ export function BrandLogo({
     size === "lg"
       ? "h-14 w-14 p-1.5"
       : size === "sm"
-        ? "h-9 w-9 p-1"
-        : "h-10 w-10 p-1";
+        ? "h-8 w-8 p-1 sm:h-9 sm:w-9"
+        : "h-9 w-9 p-1 sm:h-10 sm:w-10";
 
   const titleSize =
     size === "lg"
       ? "text-[26px]"
       : size === "sm"
-        ? "text-[18px]"
-        : "text-[20px] xl:text-[22px]";
+        ? "text-[16px] sm:text-[18px]"
+        : "text-[16px] min-[390px]:text-[18px] sm:text-[20px] xl:text-[22px]";
 
   const imgPx = size === "lg" ? 48 : size === "sm" ? 30 : 34;
 
   return (
-    <span className={cn("group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap", className)}>
+    <span className={cn("group inline-flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 whitespace-nowrap", className)}>
       {/* Emblem Badge */}
       <span
         className={cn(
