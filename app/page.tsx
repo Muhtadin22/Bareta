@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   MessageCircle,
   Settings,
@@ -44,26 +43,41 @@ export default function HomePage() {
     <>
       {/* 1. Hero Full-Bleed */}
       <section className="relative overflow-hidden bg-[var(--color-bg-deep)]">
-        {/* Background eksklusif full-bleed dengan settle scale presisi */}
+        {/* Background video full-bleed dengan settle scale presisi */}
         <HeroBackdrop className="absolute inset-0">
-          <Image
-            src="/images/hero-workshop.jpg"
-            alt="Mekanik senior Baretta Motoart menyetel Harley-Davidson Softail Bobber di atas hydraulic bike lift"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[74%_center] md:object-[68%_center]"
-          />
-          {/* Gradient overlay agar teks kiri kontras tinggi & sisi kanan tetap tajam */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
+          >
+            <source src="/images/videobg.mp4" type="video/mp4" />
+          </video>
+          {/* Gradient overlay agar teks kiri kontras tinggi & video motor tetap jelas */}
           <div
             aria-hidden="true"
             className="absolute inset-0"
-            style={{ background: "var(--grad-hero)" }}
+            style={{
+              background:
+                "linear-gradient(90deg, rgb(13 13 13 / 0.92) 0%, rgb(13 13 13 / 0.68) 38%, rgb(13 13 13 / 0.18) 72%, rgb(13 13 13 / 0.35) 100%)",
+            }}
+          />
+          {/* Vignette atas halus agar menyatu dengan navbar */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 right-0 left-0 h-24"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgb(13 13 13 / 0.55) 0%, transparent 100%)",
+            }}
           />
           {/* Fade bawah halus agar menyatu ke stats bar */}
           <div
             aria-hidden="true"
-            className="absolute right-0 bottom-0 left-0 h-20"
+            className="absolute right-0 bottom-0 left-0 h-24"
             style={{
               background:
                 "linear-gradient(to top, var(--color-bg-deep) 0%, transparent 100%)",
@@ -72,7 +86,7 @@ export default function HomePage() {
           {/* Overlay tambahan khusus mobile agar teks selalu terbaca jelas */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[var(--color-bg-deep)]/55 lg:hidden"
+            className="absolute inset-0 bg-[var(--color-bg-deep)]/45 lg:hidden"
           />
         </HeroBackdrop>
 
