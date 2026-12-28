@@ -25,7 +25,6 @@ export const NAV_LINKS = [
   { href: "/layanan", label: "Layanan" },
   { href: "/hasil-kerja", label: "Hasil Kerja" },
   { href: "/tentang-kami", label: "Tentang Kami" },
-  { href: "/katalog", label: "Katalog" },
   { href: "/kontak", label: "Kontak" },
 ] as const;
 
@@ -454,67 +453,3 @@ export const BOOKING_FAQS = [
       "Bisa. Kami menyediakan layanan towing pickup khusus motor besar untuk area Jabodetabek.",
   },
 ] as const;
-
-export type CatalogCategory =
-  | "Semua"
-  | "Exhaust"
-  | "Engine & Performance"
-  | "Suspensi & Rem"
-  | "Aksesoris"
-  | "Apparel";
-
-export interface CatalogItem {
-  id: string;
-  sku: string;
-  name: string;
-  category: Exclude<CatalogCategory, "Semua">;
-  brand: string;
-  price: number;
-  stock: "Tersedia" | "Terbatas" | "Pre-Order";
-  compatibility: string;
-}
-
-export const CATALOG_CATEGORIES: CatalogCategory[] = [
-  "Semua",
-  "Exhaust",
-  "Engine & Performance",
-  "Suspensi & Rem",
-  "Aksesoris",
-  "Apparel",
-];
-
-// 32 item statis sesuai keputusan HITL untuk halaman /katalog
-export const CATALOG_ITEMS: CatalogItem[] = [
-  { id: "cat-01", sku: "BM-EXH-001", name: "Vance & Hines Shortshots Staggered Black", category: "Exhaust", brand: "Vance & Hines", price: 11850000, stock: "Tersedia", compatibility: "Sportster 2014–2022" },
-  { id: "cat-02", sku: "BM-EXH-002", name: "Bassani Road Rage III 2-into-1 Stainless", category: "Exhaust", brand: "Bassani", price: 21500000, stock: "Terbatas", compatibility: "Softail M8 2018+" },
-  { id: "cat-03", sku: "BM-EXH-003", name: "S&S Cycle Grand National Slip-On Touring", category: "Exhaust", brand: "S&S Cycle", price: 14900000, stock: "Tersedia", compatibility: "Touring M8 2017+" },
-  { id: "cat-04", sku: "BM-EXH-004", name: "Rinehart Racing 4.5\" DBX45 Slip-Ons", category: "Exhaust", brand: "Rinehart", price: 15600000, stock: "Tersedia", compatibility: "Touring 2017–2024" },
-  { id: "cat-05", sku: "BM-EXH-005", name: "TBR Comp-S 2-into-1 Shorty Turn-Out", category: "Exhaust", brand: "Two Brothers", price: 19200000, stock: "Pre-Order", compatibility: "Dyna 2006–2017" },
-  { id: "cat-06", sku: "BM-EXH-006", name: "Cobra Neighbor Hater Slip-On Chrome", category: "Exhaust", brand: "Cobra USA", price: 9450000, stock: "Tersedia", compatibility: "Touring 2017+" },
-  { id: "cat-07", sku: "BM-ENG-001", name: "Screamin' Eagle Heavy Breather Extreme", category: "Engine & Performance", brand: "Harley-Davidson", price: 8950000, stock: "Tersedia", compatibility: "M8 Softail / Touring" },
-  { id: "cat-08", sku: "BM-ENG-002", name: "Vance & Hines Fuelpak FP4 Bluetooth Tuner", category: "Engine & Performance", brand: "Vance & Hines", price: 7850000, stock: "Tersedia", compatibility: "CAN-Bus HD Models" },
-  { id: "cat-09", sku: "BM-ENG-003", name: "S&S 475C Chain Drive Cam Chest Kit", category: "Engine & Performance", brand: "S&S Cycle", price: 24800000, stock: "Terbatas", compatibility: "Milwaukee-Eight 107/114" },
-  { id: "cat-10", sku: "BM-ENG-004", name: "Arlen Ness Monster Sucker Air Cleaner", category: "Engine & Performance", brand: "Arlen Ness", price: 7200000, stock: "Tersedia", compatibility: "Sportster / Twin Cam / M8" },
-  { id: "cat-11", sku: "BM-ENG-005", name: "Screamin' Eagle 117ci Stage IV Big Bore Kit", category: "Engine & Performance", brand: "Harley-Davidson", price: 46500000, stock: "Pre-Order", compatibility: "Milwaukee-Eight 107" },
-  { id: "cat-12", sku: "BM-ENG-006", name: "Dynojet Power Vision 3 Flash Tuner", category: "Engine & Performance", brand: "Dynojet", price: 8400000, stock: "Tersedia", compatibility: "HD 2021+ Models" },
-  { id: "cat-13", sku: "BM-ENG-007", name: "K&N High-Flow Replacement Air Filter", category: "Engine & Performance", brand: "K&N", price: 1450000, stock: "Tersedia", compatibility: "Sportster / Touring" },
-  { id: "cat-14", sku: "BM-ENG-008", name: "Motul 7100 4T 20W-50 Synthetic Oil 4L", category: "Engine & Performance", brand: "Motul", price: 980000, stock: "Tersedia", compatibility: "Semua Mesin V-Twin" },
-  { id: "cat-15", sku: "BM-SUS-001", name: "Öhlins HD 772 Blackline Rear Shocks", category: "Suspensi & Rem", brand: "Öhlins", price: 22900000, stock: "Terbatas", compatibility: "Touring 13 Inch" },
-  { id: "cat-16", sku: "BM-SUS-002", name: "Legend Revo-A 13\" Adjustable Coil Shocks", category: "Suspensi & Rem", brand: "Legend", price: 19800000, stock: "Tersedia", compatibility: "Touring & Softail" },
-  { id: "cat-17", sku: "BM-SUS-003", name: "Progressive Suspension 412 Heavy Duty", category: "Suspensi & Rem", brand: "Progressive", price: 6850000, stock: "Tersedia", compatibility: "Sportster / Dyna" },
-  { id: "cat-18", sku: "BM-SUS-004", name: "Brembo M4 Monoblock Radial Caliper Set", category: "Suspensi & Rem", brand: "Brembo", price: 14200000, stock: "Pre-Order", compatibility: "Performance Bagger" },
-  { id: "cat-19", sku: "BM-SUS-005", name: "Galfer Wave Floating Front Brake Rotor", category: "Suspensi & Rem", brand: "Galfer", price: 4750000, stock: "Tersedia", compatibility: "Touring / Softail" },
-  { id: "cat-20", sku: "BM-SUS-006", name: "EBC Double-H Sintered Brake Pads (Set)", category: "Suspensi & Rem", brand: "EBC Brakes", price: 890000, stock: "Tersedia", compatibility: "Touring / Dyna / Softail" },
-  { id: "cat-21", sku: "BM-ACC-001", name: "La Pera Kickflip Pleated Seat Black", category: "Aksesoris", brand: "La Pera", price: 9600000, stock: "Tersedia", compatibility: "Softail / Dyna / Touring" },
-  { id: "cat-22", sku: "BM-ACC-002", name: "Thrashin Supply 9.5\" Pullback Risers", category: "Aksesoris", brand: "Thrashin", price: 8300000, stock: "Tersedia", compatibility: "Club Style Build" },
-  { id: "cat-23", sku: "BM-ACC-003", name: "Bung King Highway Crash Bar Kit", category: "Aksesoris", brand: "Bung King", price: 7600000, stock: "Tersedia", compatibility: "Softail M8 2018+" },
-  { id: "cat-24", sku: "BM-ACC-004", name: "JW Speaker 8700 Evo 2 LED Headlight 7\"", category: "Aksesoris", brand: "JW Speaker", price: 6950000, stock: "Terbatas", compatibility: "Universal 7\" Bucket" },
-  { id: "cat-25", sku: "BM-ACC-005", name: "Biltwell Whiskey Throttle Tube Dual Cable", category: "Aksesoris", brand: "Biltwell", price: 1850000, stock: "Tersedia", compatibility: "1\" Handlebar" },
-  { id: "cat-26", sku: "BM-ACC-006", name: "Kuryakyn Heavy Industry Mirror Pair", category: "Aksesoris", brand: "Kuryakyn", price: 2450000, stock: "Tersedia", compatibility: "Universal Harley" },
-  { id: "cat-27", sku: "BM-APP-001", name: "Baretta Motoart Skull Work Shirt Black", category: "Apparel", brand: "Baretta Originals", price: 485000, stock: "Tersedia", compatibility: "Size M / L / XL / XXL" },
-  { id: "cat-28", sku: "BM-APP-002", name: "Baretta Garage Heavyweight Tee 280gsm", category: "Apparel", brand: "Baretta Originals", price: 295000, stock: "Tersedia", compatibility: "Size M / L / XL / XXL" },
-  { id: "cat-29", sku: "BM-APP-003", name: "Baretta Motoart Cordura Riding Jacket", category: "Apparel", brand: "Baretta Originals", price: 1850000, stock: "Terbatas", compatibility: "Size M / L / XL" },
-  { id: "cat-30", sku: "BM-APP-004", name: "Baretta Leather Riding Gloves Perforated", category: "Apparel", brand: "Baretta Originals", price: 645000, stock: "Tersedia", compatibility: "Size M / L / XL" },
-  { id: "cat-31", sku: "BM-APP-005", name: "Baretta Sugar Skull Snapback Cap", category: "Apparel", brand: "Baretta Originals", price: 245000, stock: "Tersedia", compatibility: "All Size Adjustable" },
-  { id: "cat-32", sku: "BM-APP-006", name: "Baretta Shop Apron Heavy Canvas Waxed", category: "Apparel", brand: "Baretta Originals", price: 590000, stock: "Pre-Order", compatibility: "All Size" },
-];

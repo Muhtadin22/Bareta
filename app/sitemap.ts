@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/layanan", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/hasil-kerja", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/katalog", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/tentang-kami", priority: 0.75, changeFrequency: "monthly" as const },
     { path: "/kontak", priority: 0.9, changeFrequency: "monthly" as const },
   ];

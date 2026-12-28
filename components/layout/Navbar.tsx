@@ -12,7 +12,6 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  ShoppingBag,
   Users,
   Wrench,
   X,
@@ -36,7 +35,6 @@ const NAV_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   "/layanan": Wrench,
   "/hasil-kerja": Camera,
   "/tentang-kami": Users,
-  "/katalog": ShoppingBag,
   "/kontak": MapPin,
 };
 
